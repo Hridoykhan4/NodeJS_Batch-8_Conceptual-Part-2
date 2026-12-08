@@ -22,7 +22,7 @@ const getBooks = async (search: string) => {
     params = [`%${search}%`];
   }
   const result = await pool.query(sql, params);
-  console.log(result);
+//   console.log(result);
   return result.rows;
 };
 
@@ -55,8 +55,13 @@ const updateBook = async (id: string, payload: Partial<IBook>) => {
   return result.rows[0];
 };
 
+const deleteBook = async (id: string) => {
+  return (await pool.query(`DELETE FROM books WHERE id=$1`, [id])).rows;
+};
+
 export const bookService = {
   createBook,
   getBooks,
   updateBook,
+  deleteBook,
 };

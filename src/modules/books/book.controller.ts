@@ -41,8 +41,27 @@ const updateBook : RequestHandler = async(req, res) => {
      }
 }
 
+const deleteBook :RequestHandler = async(req, res) => {
+    try{
+        const id = req.params.id as string;
+        const result = await bookService.deleteBook(id)
+        res.send({
+          message: "Book deleted successfully",
+          data: result,
+        });
+    }
+
+    catch(error: unknown) {
+      res.send({
+      message: error instanceof Error ? error.message : "Something went wrong",
+      data: error,
+    });
+    }
+}
+
 export const bookController = {
     createBook,
     getBooks,
-    updateBook
+    updateBook,
+    deleteBook
 }
