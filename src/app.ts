@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import authRouter from "./modules/auth/auth.routes";
 import globalErrorHandler from "./middleware/globalErrorHandler";
+import bookRouter from "./modules/books/book.route";
 const app = express();
 
 app.use(
@@ -13,6 +14,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/auth", authRouter);
+app.use('/api/books', bookRouter)
 
 /* Global Error Handler */
 app.use(globalErrorHandler);
